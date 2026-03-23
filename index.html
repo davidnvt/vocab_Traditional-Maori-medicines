@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>IELTS Lexicon Master • Advanced Vocabulary Workshop</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Poppins', 'Inter', system-ui, sans-serif;
+            background: linear-gradient(145deg, #f5f9ff 0%, #e6f0fa 100%);
+            color: #1a2c3e;
+            scroll-behavior: smooth;
+            padding-bottom: 100px;
+        }
+
+        .master-header {
+            position: sticky;
+            top: 0;
+            background: rgba(10, 35, 55, 0.94);
+            backdrop-filter: blur(12px);
+            color: white;
+            padding: 12px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            z-index: 1100;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+            border-bottom: 2px solid #ffcd7e;
+        }
+        .master-header h3 i { color: #ffd966; margin-right: 12px; }
+        .master-header a {
+            background: #ffb347;
+            color: #1e2f3a;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.2s;
+            font-size: 0.9rem;
+        }
+        .master-header a:hover { background: #ff9f1c; transform: scale(0.97); }
+
+        .icon-tab-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px;
+            margin: 30px 20px 20px;
+        }
+        .tab-icon {
+            background: white;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.05);
+            transition: all 0.2s;
+            border: 1px solid #cfe3f0;
+        }
+        .tab-icon i { font-size: 1.4rem; color: #2c7da0; }
+        .tab-icon.active {
+            background: #1f6392;
+            color: white;
+            border-color: #ffcd7e;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+        }
+        .tab-icon.active i { color: #ffeaac; }
+        .tab-icon:hover { transform: translateY(-3px); background: #eaf4fc; }
+
+        .exercise-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 10px 25px 40px;
+        }
+
+        .section-pane { display: none; animation: fade 0.25s ease; }
+        .section-pane.active-pane { display: block; }
+        @keyframes fade { from { opacity: 0; transform: translateY(8px);} to { opacity: 1; transform: translateY(0);} }
+
+        .sticky-wordbank {
+            position: sticky;
+            top: 85px;
+            background: #fff9e8;
+            border-radius: 48px;
+            padding: 18px 22px;
+            margin-bottom: 30px;
+            box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+            z-index: 90;
+            border: 2px solid #ffcd94;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            backdrop-filter: blur(4px);
+        }
+        .drag-word {
+            background: #1f6392;
+            color: white;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: grab;
+            display: inline-block;
+            transition: 0.1s;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+            user-select: none;
+        }
+        .drag-word:active { cursor: grabbing; }
+        .drag-word.disabled-word { display: none; }
+
+        .quiz-grid { display: flex; flex-direction: column; gap: 28px; }
+        .mcq-card, .cloze-item {
+            background: white;
+            border-radius: 32px;
+            padding: 20px 28px;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.05);
+            border-left: 8px solid #ffb347;
+        }
+        .question-text { font-size: 1.2rem; font-weight: 600; margin-bottom: 18px; }
+        .options { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 18px; }
+        .opt-btn {
+            background: #f0f4fa;
+            padding: 8px 20px;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: 0.1s;
+            border: 1px solid #cbdde9;
+        }
+        .opt-btn.selected { background: #2c7da0; color: white; border-color: #2c7da0; }
+        .feedback-area {
+            background: #f8fafc;
+            border-radius: 24px;
+            padding: 12px 20px;
+            margin-top: 12px;
+            font-size: 0.9rem;
+        }
+        .correct-feedback { border-left: 6px solid #2b9348; background: #e6f4ea; }
+        .wrong-feedback { border-left: 6px solid #e76f51; background: #ffe8e3; }
+
+        .match-row, .completion-sentence {
+            background: white;
+            border-radius: 24px;
+            padding: 16px 20px;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+            border: 1px solid #e2edf2;
+        }
+        .def-text, .sentence-text { flex: 2; font-weight: 500; }
+        .drop-zone {
+            background: #f0f4f9;
+            border: 2px dashed #8bb3c7;
+            border-radius: 40px;
+            padding: 8px 20px;
+            min-width: 170px;
+            text-align: center;
+            transition: 0.1s;
+            font-weight: 500;
+        }
+        .drop-zone.correct-dropped { background: #c7e9d0; border: 2px solid #2b9348; color: #1f5436; }
+        .score-badge {
+            font-size: 1.2rem;
+            font-weight: bold;
+            background: #1e4663;
+            display: inline-block;
+            padding: 6px 20px;
+            border-radius: 40px;
+            color: white;
+            margin-bottom: 20px;
+        }
+        .explain-mini { font-size: 0.8rem; color: #2c3e4e; margin-top: 8px; background: #fef9e6; padding: 6px 12px; border-radius: 20px; }
+        i.fa, i.far { margin-right: 6px; }
+    </style>
+</head>
+<body>
+
+<div class="master-header">
+    <h3><i class="fas fa-brain"></i> IELTS LEXICON WORKSHOP</h3>
+    <a href="https://www.facebook.com/nvtielts/" target="_blank"><i class="fab fa-facebook-f"></i> Nguyễn Văn Thắng</a>
+</div>
+
+<div class="icon-tab-bar" id="tabBar">
+    <div class="tab-icon" data-tab="mcqDef"><i class="fas fa-check-circle"></i> MCQ Def</div>
+    <div class="tab-icon" data-tab="mcqCloze"><i class="fas fa-pen-fancy"></i> MCQ Fill</div>
+    <div class="tab-icon" data-tab="matching"><i class="fas fa-puzzle-piece"></i> Matching</div>
+    <div class="tab-icon" data-tab="comp1"><i class="fas fa-box-open"></i> Comp 1</div>
+    <div class="tab-icon" data-tab="comp2"><i class="fas fa-box-open"></i> Comp 2</div>
+    <div class="tab-icon" data-tab="comp3"><i class="fas fa-box-open"></i> Comp 3</div>
+    <div class="tab-icon" data-tab="comp4"><i class="fas fa-box-open"></i> Comp 4</div>
+</div>
+
+<div class="exercise-container" id="mainContainer"></div>
+<div style="height: 80px;"></div>
+
+<script>
+    // ======================== VOCABULARY DATA ========================
+    const vocabData = {
+        "indigenous": { vi: "bản địa", ipa: "/ɪnˈdɪdʒənəs/", synonyms: "native, aboriginal, local" },
+        "oral": { vi: "truyền miệng", ipa: "/ˈɔːrəl/", synonyms: "spoken, verbal, vocal" },
+        "spiritual": { vi: "thuộc về tinh thần, tâm linh", ipa: "/ˈspɪrɪtʃuəl/", synonyms: "religious, sacred, ethereal" },
+        "remedy": { vi: "phương thuốc, giải pháp", ipa: "/ˈremədi/", synonyms: "cure, treatment, antidote" },
+        "therapy": { vi: "liệu pháp", ipa: "/ˈθerəpi/", synonyms: "treatment, healing, rehabilitation" },
+        "relieve": { vi: "làm giảm nhẹ", ipa: "/rɪˈliːv/", synonyms: "ease, alleviate, mitigate" },
+        "anatomy": { vi: "giải phẫu học", ipa: "/əˈnætəmi/", synonyms: "structure, composition, form" },
+        "property": { vi: "đặc tính, tài sản", ipa: "/ˈprɒpəti/", synonyms: "attribute, characteristic, quality" },
+        "symptom": { vi: "triệu chứng", ipa: "/ˈsɪmptəm/", synonyms: "indication, sign, manifestation" },
+        "guardian": { vi: "người bảo hộ", ipa: "/ˈɡɑːrdiən/", synonyms: "protector, custodian, caretaker" },
+        "bury": { vi: "chôn cất", ipa: "/ˈberi/", synonyms: "inter, entomb, hide" },
+        "sacred": { vi: "linh thiêng", ipa: "/ˈseɪkrɪd/", synonyms: "holy, divine, consecrated" },
+        "infection": { vi: "nhiễm trùng", ipa: "/ɪnˈfekʃn/", synonyms: "contamination, disease, virus" },
+        "poison": { vi: "chất độc", ipa: "/ˈpɔɪzn/", synonyms: "toxin, venom, contaminant" },
+        "bark": { vi: "vỏ cây", ipa: "/bɑːrk/", synonyms: "rind, covering, peel" },
+        "wound": { vi: "vết thương", ipa: "/wuːnd/", synonyms: "injury, cut, lesion" },
+        "instruct": { vi: "hướng dẫn", ipa: "/ɪnˈstrʌkt/", synonyms: "teach, direct, guide" },
+        "be attributed to": { vi: "được quy cho", ipa: "/biː əˈtrɪbjuːtɪd tuː/", synonyms: "ascribed to, credited to, assigned to" },
+        "colonization": { vi: "thuộc địa hóa", ipa: "/ˌkɒlənaɪˈzeɪʃn/", synonyms: "settlement, occupation, expansion" },
+        "combat": { vi: "chống lại", ipa: "/ˈkɒmbæt/", synonyms: "fight, oppose, resist" },
+        "statistics": { vi: "thống kê", ipa: "/stəˈtɪstɪks/", synonyms: "data, figures, numbers" },
+        "ailment": { vi: "bệnh tật", ipa: "/ˈeɪlmənt/", synonyms: "illness, disorder, sickness" },
+        "rigorous": { vi: "nghiêm ngặt, kỹ lưỡng", ipa: "/ˈrɪɡərəs/", synonyms: "thorough, strict, meticulous" },
+        "clinic": { vi: "phòng khám", ipa: "/ˈklɪnɪk/", synonyms: "medical center, facility, practice" },
+        "incorporate": { vi: "kết hợp, tích hợp", ipa: "/ɪnˈkɔːrpəreɪt/", synonyms: "integrate, combine, include" },
+        "diagnosis": { vi: "chẩn đoán", ipa: "/ˌdaɪəɡˈnəʊsɪs/", synonyms: "identification, analysis, determination" },
+        "widespread": { vi: "lan rộng", ipa: "/ˈwaɪdspred/", synonyms: "extensive, pervasive, universal" }
+    };
+
+    function shuffleArray(arr) {
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+    }
+
+    function playSound(correct) {
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.type = 'sine';
+        const now = audioCtx.currentTime;
+        if (correct) {
+            osc.frequency.value = 880;
+            gain.gain.setValueAtTime(0.2, now);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.35);
+            osc.start();
+            osc.stop(now + 0.3);
+        } else {
+            osc.frequency.value = 440;
+            gain.gain.setValueAtTime(0.15, now);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
+            osc.start();
+            osc.stop(now + 0.4);
+        }
+        setTimeout(() => audioCtx.close(), 500);
+    }
+
+    // ===================== 1) MCQ DEFINITIONS =====================
+    const defQuestions = [
+        { word: "indigenous", correct: "Originating or occurring naturally in a particular place", distract: ["foreign", "imported", "artificial"] },
+        { word: "oral", correct: "Spoken rather than written", distract: ["written", "recorded", "printed"] },
+        { word: "spiritual", correct: "Relating to the human spirit or soul", distract: ["physical", "material", "secular"] },
+        { word: "remedy", correct: "A medicine or treatment for a disease", distract: ["cause", "preventative", "symptom"] },
+        { word: "therapy", correct: "Treatment intended to heal or relieve", distract: ["surgery", "drug", "diagnosis"] },
+        { word: "relieve", correct: "To lessen or remove pain or distress", distract: ["worsen", "aggravate", "cause"] },
+        { word: "anatomy", correct: "The structure of an organism", distract: ["function", "physiology", "behavior"] },
+        { word: "property", correct: "A characteristic or quality", distract: ["defect", "flaw", "absence"] },
+        { word: "symptom", correct: "A sign of an illness or condition", distract: ["cure", "cause", "treatment"] },
+        { word: "guardian", correct: "A person who protects or cares for another", distract: ["enemy", "stranger", "neglector"] },
+        { word: "sacred", correct: "Regarded with great respect and reverence", distract: ["profane", "secular", "ordinary"] },
+        { word: "infection", correct: "Invasion of the body by harmful microorganisms", distract: ["sterility", "immunity", "cleanliness"] },
+        { word: "rigorous", correct: "Extremely thorough and careful", distract: ["careless", "sloppy", "negligent"] },
+        { word: "widespread", correct: "Found over a large area or among many people", distract: ["limited", "localized", "rare"] }
+    ];
+
+    function buildMCQDefinitions() {
+        let html = `<div class="quiz-grid"><div class="score-badge"><i class="fas fa-graduation-cap"></i> Definition Quiz (14 items)</div>`;
+        defQuestions.forEach((q, idx) => {
+            let opts = [q.correct, ...q.distract].sort(() => Math.random() - 0.5);
+            html += `<div class="mcq-card" data-word="${q.word}" data-correct="${q.correct}">
+                        <div class="question-text">❓ What does "<strong>${q.word}</strong>" mean?</div>
+                        <div class="options" id="defOpts-${idx}">${opts.map(opt => `<div class="opt-btn" data-opt="${opt}">${opt}</div>`).join('')}</div>
+                        <div class="feedback-area" id="defFb-${idx}" style="display:none;"></div>
+                    </div>`;
+        });
+        html += `</div>`;
+        return html;
+    }
+    function attachDefEvents() {
+        document.querySelectorAll('.mcq-card').forEach((card, idx) => {
+            const correct = card.dataset.correct;
+            const word = card.dataset.word;
+            const btns = card.querySelectorAll('.opt-btn');
+            btns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    if (btn.classList.contains('selected')) return;
+                    btns.forEach(b => b.classList.remove('selected'));
+                    btn.classList.add('selected');
+                    const isCorrect = (btn.dataset.opt === correct);
+                    playSound(isCorrect);
+                    const fb = document.getElementById(`defFb-${idx}`);
+                    const info = vocabData[word];
+                    fb.style.display = "block";
+                    if (isCorrect) {
+                        fb.className = "feedback-area correct-feedback";
+                        fb.innerHTML = `✅ Correct!<br>📖 ${correct}<br>🇻🇳 ${info.vi} &nbsp;🔈 ${info.ipa}<br>🔁 Synonyms: ${info.synonyms}`;
+                    } else {
+                        fb.className = "feedback-area wrong-feedback";
+                        fb.innerHTML = `❌ Correct: "${correct}"<br>🇻🇳 ${info.vi} &nbsp;🔈 ${info.ipa}<br>🔁 ${info.synonyms}`;
+                    }
+                });
+            });
+        });
+    }
+
+    // ===================== 2) MCQ CLOZE =====================
+    const clozeItems = [
+        { text: "Many __________ cultures have passed down knowledge through generations without written records.", correct: "oral", options: ["oral", "written", "digital", "visual"] },
+        { text: "The plant has medicinal __________ that can reduce inflammation.", correct: "properties", options: ["properties", "symptoms", "diagnoses", "ailments"] },
+        { text: "The patient showed typical __________ of the flu, including fever and fatigue.", correct: "symptoms", options: ["symptoms", "remedies", "therapies", "cures"] },
+        { text: "In many traditions, elders act as __________ of cultural knowledge.", correct: "guardians", options: ["guardians", "students", "outsiders", "critics"] },
+        { text: "Traditional healers often __________ patients to use natural remedies.", correct: "instruct", options: ["instruct", "ignore", "confuse", "discourage"] },
+        { text: "The forest is considered __________ by the local community, protected by ancient customs.", correct: "sacred", options: ["sacred", "ordinary", "common", "profane"] },
+        { text: "To combat the __________, public health campaigns promoted vaccination.", correct: "infection", options: ["infection", "sterility", "immunity", "cleanliness"] },
+        { text: "The researcher conducted a __________ analysis to ensure accurate results.", correct: "rigorous", options: ["rigorous", "casual", "superficial", "negligent"] },
+        { text: "The __________ of the disease relies on identifying specific biomarkers.", correct: "diagnosis", options: ["diagnosis", "therapy", "remedy", "symptom"] },
+        { text: "The practice of __________ has had lasting impacts on indigenous communities worldwide.", correct: "colonization", options: ["colonization", "integration", "cooperation", "independence"] }
+    ];
+    function buildMCQCloze() {
+        let html = `<div><div class="score-badge"><i class="fas fa-edit"></i> Multiple-choice Cloze (10 items)</div>`;
+        clozeItems.forEach((item, idx) => {
+            let optsShuff = shuffleArray([...item.options]);
+            html += `<div class="cloze-item" data-correct="${item.correct}" data-idx="${idx}">
+                        <div class="cloze-sentence">${idx+1}. ${item.text.replace("__________", "___________")}</div>
+                        <div class="cloze-options" id="clozeOpts-${idx}">${optsShuff.map(opt => `<div class="opt-btn" data-choice="${opt}">${opt}</div>`).join('')}</div>
+                        <div class="feedback-area" id="clozeFb-${idx}" style="display:none;"></div>
+                    </div>`;
+        });
+        html += `</div>`;
+        return html;
+    }
+    function attachClozeEvents() {
+        document.querySelectorAll('.cloze-item').forEach(item => {
+            const correct = item.dataset.correct;
+            const idx = item.dataset.idx;
+            const btns = item.querySelectorAll('.opt-btn');
+            btns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    if (btn.classList.contains('selected')) return;
+                    btns.forEach(b => b.classList.remove('selected'));
+                    btn.classList.add('selected');
+                    const isCor = (btn.dataset.choice === correct);
+                    playSound(isCor);
+                    const fb = document.getElementById(`clozeFb-${idx}`);
+                    const wordKey = correct.replace(/s$/, '');
+                    const info = vocabData[wordKey] || vocabData[correct];
+                    fb.style.display = "block";
+                    if (isCor) {
+                        fb.className = "feedback-area correct-feedback";
+                        fb.innerHTML = `✅ Correct! "${correct}" fits perfectly.<br>🇻🇳 ${info.vi} | IPA: ${info.ipa}<br>🔁 ${info.synonyms}`;
+                    } else {
+                        fb.className = "feedback-area wrong-feedback";
+                        fb.innerHTML = `❌ The correct word is "${correct}".<br>🇻🇳 ${info.vi} | IPA: ${info.ipa}<br>🔁 ${info.synonyms}`;
+                    }
+                });
+            });
+        });
+    }
+
+    // ===================== 3) MATCHING =====================
+    const matchingPairs = [
+        { word: "indigenous", def: "Originating naturally in a region" },
+        { word: "remedy", def: "A medicine or treatment for a disease" },
+        { word: "therapy", def: "Treatment intended to heal" },
+        { word: "relieve", def: "To lessen pain or distress" },
+        { word: "anatomy", def: "The structure of an organism" },
+        { word: "symptom", def: "A sign of an illness" },
+        { word: "guardian", def: "A person who protects or cares" },
+        { word: "sacred", def: "Regarded with reverence" },
+        { word: "infection", def: "Invasion by harmful microorganisms" },
+        { word: "wound", def: "An injury to the body" }
+    ];
+    function buildMatching() {
+        const shuffledPairs = shuffleArray([...matchingPairs]);
+        const wordBankOrder = shuffleArray(shuffledPairs.map(p => p.word));
+        let wordBankHtml = `<div class="sticky-wordbank" id="matchingWordBank">${wordBankOrder.map(w => `<div class="drag-word" draggable="true" data-word="${w}">${w}</div>`).join('')}</div>`;
+        let questionsHtml = `<div><div class="score-badge"><i class="fas fa-handshake"></i> Drag the correct term</div>`;
+        shuffledPairs.forEach(pair => {
+            questionsHtml += `<div class="match-row" data-expected="${pair.word}" data-matched="false">
+                                <div class="def-text">📌 ${pair.def}</div>
+                                <div class="drop-zone" data-expected="${pair.word}">⬅️ Drop word here</div>
+                              </div>`;
+        });
+        questionsHtml += `</div>`;
+        return { wordBankHtml, questionsHtml };
+    }
+    function initMatching() {
+        const bank = document.querySelector('#matchingWordBank');
+        if (!bank) return;
+        const draggables = bank.querySelectorAll('.drag-word');
+        const dropZones = document.querySelectorAll('.match-row .drop-zone');
+        function dragStart(e) { e.dataTransfer.setData("text/plain", e.target.dataset.word); e.target.classList.add('dragging'); }
+        function dragEnd(e) { e.target.classList.remove('dragging'); }
+        draggables.forEach(d => { d.addEventListener('dragstart', dragStart); d.addEventListener('dragend', dragEnd); });
+        dropZones.forEach(zone => {
+            zone.addEventListener('dragover', e => e.preventDefault());
+            zone.addEventListener('drop', e => {
+                e.preventDefault();
+                const dragged = e.dataTransfer.getData("text/plain");
+                const expected = zone.dataset.expected;
+                const row = zone.closest('.match-row');
+                if (row.dataset.matched === "true") { playSound(false); return; }
+                if (dragged === expected) {
+                    playSound(true);
+                    zone.innerHTML = `<i class="fas fa-check-circle"></i> ${dragged} ✔️`;
+                    zone.classList.add('correct-dropped');
+                    row.dataset.matched = "true";
+                    const source = document.querySelector(`#matchingWordBank .drag-word[data-word="${dragged}"]`);
+                    if (source) source.style.display = 'none';
+                    const info = vocabData[dragged];
+                    if (info) {
+                        const expl = document.createElement('div');
+                        expl.className = "explain-mini";
+                        expl.innerHTML = `✨ ${info.vi} | ${info.ipa} | 🔁 ${info.synonyms}`;
+                        row.appendChild(expl);
+                    }
+                } else { playSound(false); zone.style.backgroundColor = "#ffe0db"; setTimeout(() => zone.style.backgroundColor = "", 400); }
+            });
+        });
+    }
+
+    // ===================== 4) COMPLETION SETS =====================
+    const completionSets = [
+        {
+            words: ["indigenous", "oral", "spiritual", "remedy", "therapy", "relieve", "anatomy", "property", "symptom", "guardian"],
+            sentences: [
+                "The __________ population has lived in this region for thousands of years.",
+                "__________ traditions preserve history through storytelling rather than texts.",
+                "Many cultures have __________ beliefs connected to nature.",
+                "Herbal __________ are often used in traditional medicine.",
+                "Physical __________ can accelerate recovery after surgery.",
+                "The ointment helped __________ the patient's discomfort.",
+                "Understanding human __________ is essential for medical students.",
+                "The __________ of this plant have been studied for decades.",
+                "A persistent cough is a common __________ of respiratory illness.",
+                "The elder served as a __________ of ancestral knowledge."
+            ],
+            translations: [
+                "Người dân bản địa đã sống ở khu vực này hàng nghìn năm.",
+                "Truyền thống truyền miệng bảo tồn lịch sử thông qua kể chuyện thay vì văn bản.",
+                "Nhiều nền văn hóa có tín ngưỡng tâm linh gắn liền với thiên nhiên.",
+                "Các phương thuốc thảo dược thường được sử dụng trong y học cổ truyền.",
+                "Vật lý trị liệu có thể đẩy nhanh quá trình phục hồi sau phẫu thuật.",
+                "Thuốc mỡ giúp làm giảm sự khó chịu của bệnh nhân.",
+                "Hiểu biết về giải phẫu người là điều cần thiết cho sinh viên y khoa.",
+                "Đặc tính của loài cây này đã được nghiên cứu trong nhiều thập kỷ.",
+                "Ho kéo dài là triệu chứng phổ biến của bệnh đường hô hấp.",
+                "Vị trưởng lão đóng vai trò là người bảo vệ tri thức tổ tiên."
+            ]
+        },
+        {
+            words: ["bury", "sacred", "infection", "poison", "bark", "wound", "instruct", "be attributed to", "colonization", "combat"],
+            sentences: [
+                "The community decided to __________ the time capsule for future generations.",
+                "The temple is considered __________ ground by local worshippers.",
+                "Proper hygiene prevents the spread of __________.",
+                "Some snakes produce __________ that can be fatal.",
+                "The __________ of the willow tree contains salicylic acid.",
+                "The paramedic cleaned the __________ before applying a bandage.",
+                "Elders __________ young people on traditional healing methods.",
+                "The discovery can __________ ancient medical practices.",
+                "The period of __________ brought significant changes to native societies.",
+                "Global efforts aim to __________ infectious diseases."
+            ],
+            translations: [
+                "Cộng đồng quyết định chôn khoang thời gian cho các thế hệ tương lai.",
+                "Ngôi đền được coi là nơi linh thiêng bởi các tín đồ địa phương.",
+                "Vệ sinh đúng cách ngăn ngừa sự lây lan của nhiễm trùng.",
+                "Một số loài rắn sản xuất nọc độc có thể gây tử vong.",
+                "Vỏ cây liễu có chứa axit salicylic.",
+                "Nhân viên cứu thương đã làm sạch vết thương trước khi băng bó.",
+                "Người lớn tuổi hướng dẫn thanh niên về các phương pháp chữa bệnh truyền thống.",
+                "Khám phá có thể được quy cho các thực hành y học cổ đại.",
+                "Thời kỳ thuộc địa hóa đã mang lại những thay đổi đáng kể cho xã hội bản địa.",
+                "Các nỗ lực toàn cầu nhằm chống lại các bệnh truyền nhiễm."
+            ]
+        },
+        {
+            words: ["statistics", "ailment", "rigorous", "clinic", "incorporate", "diagnosis", "widespread", "relieve", "remedy", "therapy"],
+            sentences: [
+                "Health __________ show a decline in preventable diseases.",
+                "The common cold is a minor __________ that affects most people.",
+                "The research involved a __________ testing protocol.",
+                "The new __________ offers free check-ups to the community.",
+                "We aim to __________ traditional and modern medicine.",
+                "An accurate __________ is crucial for effective treatment.",
+                "The flu was __________ during the winter months.",
+                "Massage can __________ muscle tension and stress.",
+                "Nature offers many effective __________ for various conditions.",
+                "Cognitive behavioral __________ helps patients manage anxiety."
+            ],
+            translations: [
+                "Số liệu thống kê y tế cho thấy sự suy giảm của các bệnh có thể phòng ngừa.",
+                "Cảm lạnh thông thường là một căn bệnh nhẹ ảnh hưởng đến hầu hết mọi người.",
+                "Nghiên cứu bao gồm một quy trình kiểm tra nghiêm ngặt.",
+                "Phòng khám mới cung cấp kiểm tra miễn phí cho cộng đồng.",
+                "Chúng tôi hướng đến kết hợp y học cổ truyền và hiện đại.",
+                "Chẩn đoán chính xác là rất quan trọng để điều trị hiệu quả.",
+                "Bệnh cúm đã lan rộng trong những tháng mùa đông.",
+                "Massage có thể làm giảm căng cơ và stress.",
+                "Thiên nhiên cung cấp nhiều phương thuốc hiệu quả cho các tình trạng khác nhau.",
+                "Liệu pháp hành vi nhận thức giúp bệnh nhân kiểm soát lo âu."
+            ]
+        },
+        {
+            words: ["indigenous", "oral", "spiritual", "remedy", "therapy", "relieve", "anatomy", "property", "symptom", "guardian"],
+            sentences: [
+                "__________ languages are at risk of disappearing.",
+                "The practitioner used __________ stories to convey healing wisdom.",
+                "A __________ ceremony was performed to restore harmony.",
+                "This __________ has been passed down through generations.",
+                "Music __________ can be effective for emotional well-being.",
+                "The treatment helped __________ chronic pain.",
+                "The study focused on avian __________ and flight mechanics.",
+                "The medicinal __________ of honey are well documented.",
+                "Rash and fever are warning __________ of an allergic reaction.",
+                "As a __________ of the forest, he protected its resources."
+            ],
+            translations: [
+                "Các ngôn ngữ bản địa có nguy cơ biến mất.",
+                "Người thực hành đã sử dụng những câu chuyện truyền miệng để truyền đạt trí tuệ chữa bệnh.",
+                "Một nghi lễ tâm linh đã được thực hiện để khôi phục sự hài hòa.",
+                "Phương thuốc này đã được truyền qua nhiều thế hệ.",
+                "Liệu pháp âm nhạc có thể hiệu quả cho sức khỏe tinh thần.",
+                "Phương pháp điều trị đã giúp làm giảm cơn đau mãn tính.",
+                "Nghiên cứu tập trung vào giải phẫu chim và cơ chế bay.",
+                "Đặc tính chữa bệnh của mật ong đã được ghi nhận rõ ràng.",
+                "Phát ban và sốt là những triệu chứng cảnh báo của phản ứng dị ứng.",
+                "Là người bảo vệ khu rừng, anh ấy đã bảo vệ tài nguyên của nó."
+            ]
+        }
+    ];
+
+    function buildCompletion(setIdx) {
+        const set = completionSets[setIdx];
+        const pairs = set.sentences.map((sent, i) => ({ sentence: sent, correctWord: set.words[i], translation: set.translations[i] }));
+        const shuffledPairs = shuffleArray([...pairs]);
+        const shuffledBank = shuffleArray([...set.words]);
+        let wordBankHtml = `<div class="sticky-wordbank" id="compBank-${setIdx}">${shuffledBank.map(w => `<div class="drag-word" draggable="true" data-word="${w}">${w}</div>`).join('')}</div>`;
+        let scoreHtml = `<div class="score-badge" id="compScore-${setIdx}"><i class="fas fa-chart-line"></i> Score: 0 / ${set.words.length}</div>`;
+        let sentencesHtml = `<div>${scoreHtml}`;
+        shuffledPairs.forEach((pair, idx) => {
+            sentencesHtml += `<div class="completion-sentence" data-correctword="${pair.correctWord}" data-completed="false" data-translation="${pair.translation}">
+                                <div class="sentence-text">${idx+1}. ${pair.sentence.replace("__________", "___________")}</div>
+                                <div class="drop-zone" data-expected="${pair.correctWord}">⬅️ Drag correct word</div>
+                              </div>`;
+        });
+        sentencesHtml += `</div>`;
+        return { wordBankHtml, sentencesHtml, setSize: set.words.length };
+    }
+
+    function initCompletionDrag(setIdx, total) {
+        const bankDiv = document.getElementById(`compBank-${setIdx}`);
+        if (!bankDiv) return;
+        const draggables = bankDiv.querySelectorAll('.drag-word');
+        const sentences = document.querySelectorAll(`#completionArea-${setIdx} .completion-sentence`);
+        let score = 0;
+        const scoreSpan = document.getElementById(`compScore-${setIdx}`);
+        function updateScore() { if (scoreSpan) scoreSpan.innerHTML = `<i class="fas fa-chart-line"></i> Score: ${score} / ${total}`; }
+        function dragStart(e) { e.dataTransfer.setData("text/plain", e.target.dataset.word); e.target.classList.add('dragging'); }
+        function dragEnd(e) { e.target.classList.remove('dragging'); }
+        draggables.forEach(d => { d.addEventListener('dragstart', dragStart); d.addEventListener('dragend', dragEnd); });
+        sentences.forEach(sentence => {
+            const dropZone = sentence.querySelector('.drop-zone');
+            const expected = dropZone.dataset.expected;
+            dropZone.addEventListener('dragover', e => e.preventDefault());
+            dropZone.addEventListener('drop', e => {
+                e.preventDefault();
+                if (sentence.dataset.completed === "true") { playSound(false); return; }
+                const dragged = e.dataTransfer.getData("text/plain");
+                const sourceElem = bankDiv.querySelector(`.drag-word[data-word="${dragged}"]`);
+                if (!sourceElem || sourceElem.style.display === 'none') { playSound(false); return; }
+                if (dragged === expected) {
+                    playSound(true);
+                    dropZone.innerHTML = `<i class="fas fa-check-circle"></i> ${dragged} ✔️`;
+                    dropZone.classList.add('correct-dropped');
+                    sentence.dataset.completed = "true";
+                    sourceElem.style.display = 'none';
+                    score++;
+                    updateScore();
+                    const info = vocabData[dragged];
+                    const translation = sentence.dataset.translation;
+                    let explDiv = sentence.querySelector('.explain-comp');
+                    if (!explDiv) {
+                        explDiv = document.createElement('div');
+                        explDiv.className = "explain-mini explain-comp";
+                        sentence.appendChild(explDiv);
+                    }
+                    if (info) {
+                        explDiv.innerHTML = `📖 ${info.vi} | 🔈 ${info.ipa} | 🔁 ${info.synonyms}<br>🇻🇳 Dịch: ${translation}`;
+                    } else {
+                        explDiv.innerHTML = `🇻🇳 Dịch: ${translation}`;
+                    }
+                } else {
+                    playSound(false);
+                    dropZone.style.backgroundColor = "#ffddcc";
+                    setTimeout(() => dropZone.style.backgroundColor = "", 400);
+                }
+            });
+        });
+    }
+
+    // ===================== RENDER =====================
+    const container = document.getElementById('mainContainer');
+    let currentTab = "mcqDef";
+
+    function renderAll() {
+        const comp1 = buildCompletion(0), comp2 = buildCompletion(1), comp3 = buildCompletion(2), comp4 = buildCompletion(3);
+        container.innerHTML = `
+            <div id="mcqDefPane" class="section-pane">${buildMCQDefinitions()}</div>
+            <div id="mcqClozePane" class="section-pane">${buildMCQCloze()}</div>
+            <div id="matchingPane" class="section-pane">${buildMatching().wordBankHtml + buildMatching().questionsHtml}</div>
+            <div id="comp1Pane" class="section-pane"><div id="completionArea-0">${comp1.wordBankHtml + comp1.sentencesHtml}</div></div>
+            <div id="comp2Pane" class="section-pane"><div id="completionArea-1">${comp2.wordBankHtml + comp2.sentencesHtml}</div></div>
+            <div id="comp3Pane" class="section-pane"><div id="completionArea-2">${comp3.wordBankHtml + comp3.sentencesHtml}</div></div>
+            <div id="comp4Pane" class="section-pane"><div id="completionArea-3">${comp4.wordBankHtml + comp4.sentencesHtml}</div></div>
+        `;
+        attachDefEvents();
+        attachClozeEvents();
+        initMatching();
+        initCompletionDrag(0, completionSets[0].words.length);
+        initCompletionDrag(1, completionSets[1].words.length);
+        initCompletionDrag(2, completionSets[2].words.length);
+        initCompletionDrag(3, completionSets[3].words.length);
+        showPane(currentTab);
+    }
+
+    function showPane(tabId) {
+        document.querySelectorAll('.section-pane').forEach(p => p.classList.remove('active-pane'));
+        document.getElementById(`${tabId}Pane`).classList.add('active-pane');
+        document.querySelectorAll('.tab-icon').forEach(icon => {
+            if (icon.dataset.tab === tabId) icon.classList.add('active');
+            else icon.classList.remove('active');
+        });
+        currentTab = tabId;
+    }
+
+    document.querySelectorAll('.tab-icon').forEach(icon => {
+        icon.addEventListener('click', () => showPane(icon.dataset.tab));
+    });
+    renderAll();
+</script>
+</body>
+</html>
